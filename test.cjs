@@ -2,7 +2,7 @@ const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const paths=require('./build.cjs')
 assert.equal(new Set(Object.values(paths)).size,4)
-const check={all:[true,true],flowers:[false,true],dance:[true,false],wedding:[false,false]}
+const check={rose:[true,true],lavender:[true,false],marigold:[false,true],jasmine:[false,false]}
 const dance=['Sangeet Sandhya','Champabai Hall','Jogeshwari','Indo-western','30 January','data:image/jpeg']
 const flowers=['Phoolon ki Holi','Aditya Banquets','Borivali','Pastel hues','31 January']
 for(const [name,path] of Object.entries({...paths,home:'/index',missing:'/404'})){
@@ -18,7 +18,7 @@ for(const [name,path] of Object.entries({...paths,home:'/index',missing:'/404'})
 const esbuild=require('esbuild')
 const events=require('./events.cjs')
 const source=fs.readFileSync('app.jsx','utf8').split('createRoot(document')[0]+'module.exports=App'
-for(const [group,ids] of Object.entries({all:[1,2,3],flowers:[2,3],dance:[1,3],wedding:[3]})){
+for(const [group,ids] of Object.entries({rose:[1,2,3],lavender:[1,3],marigold:[2,3],jasmine:[3]})){
  const invited=Object.fromEntries(ids.map(id=>[id,events[id]]))
  const code=esbuild.buildSync({stdin:{contents:source,resolveDir:__dirname,loader:'jsx'},bundle:true,platform:'node',packages:'external',write:false,define:{INVITED:JSON.stringify(invited)}}).outputFiles[0].text
  const mod={exports:{}}

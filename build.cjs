@@ -1,21 +1,18 @@
 const fs=require('node:fs')
-const crypto=require('node:crypto')
 const esbuild=require('esbuild')
 const events=require('./events.cjs')
 const read=f=>fs.readFileSync(f,'utf8')
-const key=process.env.INVITE_KEY || (fs.existsSync('.env.local') && read('.env.local').match(/^INVITE_KEY=([a-f0-9]{64})$/m)?.[1])
-if(!key || !/^[a-f0-9]{64}$/.test(key)) throw Error('Set INVITE_KEY before building')
-const groups={all:[1,2,3],flowers:[2,3],dance:[1,3],wedding:[3]}
+// Friendly flower names keep the guest links easy to recognise and share.
+const groups={rose:[1,2,3],lavender:[1,3],marigold:[2,3],jasmine:[3]}
 const paths={}
 const dist='dist'
 fs.mkdirSync(dist+'/invite',{recursive:true})
-// Remove only previous invitation pages so rotating the key retires old links.
+// Remove only generated invitation pages so renamed links do not linger locally.
 for(const file of fs.readdirSync(dist+'/invite',{recursive:false,withFileTypes:true,throwIfNoEntry:false}) || []){
- if(/^[\w-]{24}\.html$/.test(file.name)) fs.unlinkSync(dist+'/invite/'+file.name)
+ if(file.isFile()&&file.name.endsWith('.html')) fs.unlinkSync(dist+'/invite/'+file.name)
 }
 for(const [name,ids] of Object.entries(groups)){
- const token=crypto.createHmac('sha256',key).update(name).digest('base64url').slice(0,24)
- paths[name]='/invite/'+token
+ paths[name]='/invite/'+name
  const invited=Object.fromEntries(ids.map(i=>[i,events[i]]))
  const bundle=esbuild.buildSync({entryPoints:['app.jsx'],bundle:true,minify:true,write:false,
   define:{INVITED:JSON.stringify(invited)},legalComments:'inline'}).outputFiles[0].text
