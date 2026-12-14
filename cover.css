@@ -7,7 +7,7 @@
 .mantra{font:500 clamp(19px,3.2dvh,32px)/1.5 'Nirmala UI','Kohinoor Devanagari',serif;margin:1.2dvh 0;color:#872d29}
 
 .when{margin-top:1.7dvh;color:#84481d;font:500 clamp(15px,2.2dvh,21px)/1.4 Georgia,serif}
-.introMantra{margin-bottom:1dvh;color:#872d29;font:500 clamp(15px,2.1dvh,20px)/1.3 Georgia,serif;letter-spacing:.1em;text-transform:uppercase}
+.introMantra{margin:0 0 1.2dvh;color:#872d29;font:500 clamp(19px,3.2dvh,32px)/1.5 'Nirmala UI','Kohinoor Devanagari',serif;letter-spacing:normal;text-transform:none}
 .opening button{margin-top:2.7dvh}
 .signature{pointer-events:none}
 .active .signature{animation:sealExit .6s 2.7s ease-in-out both}
