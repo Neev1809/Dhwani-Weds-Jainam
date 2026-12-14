@@ -154,10 +154,14 @@ function App(){
  url=URL.createObjectURL(new Blob([bytes],{type:header.slice(5,header.indexOf(';'))}))
  }
  track.onloadedmetadata=()=>{track.currentTime=26}
+ // Start as soon as the track is ready, including while the cover is showing.
+ // Browsers that prohibit audible autoplay still fall back to the play control.
+ track.oncanplay=()=>{if(!manualPause.current&&track.paused)playSong()}
  track.onplaying=()=>{play(true);setNeedsTap(false)}
  track.onpause=()=>play(false)
  track.onended=()=>{track.currentTime=26;playSong()}
  track.onerror=()=>setNeedsTap(true)
+ track.autoplay=true
  track.src=url||'/Mangal-Rang.mp3'
  function unlock(e){
  if(e.target?.closest?.('button,a')||manualPause.current||!track.paused)return
@@ -169,7 +173,7 @@ function App(){
  return ()=>{
  window.removeEventListener('click',unlock,true)
  window.removeEventListener('keydown',unlock,true)
- track.onplaying=track.onpause=track.onended=track.onloadedmetadata=track.onerror=null
+ track.onplaying=track.onpause=track.onended=track.onloadedmetadata=track.oncanplay=track.onerror=null
  track.pause()
  if(url)URL.revokeObjectURL(url)
  }
@@ -185,7 +189,7 @@ function App(){
  if(!manualPause.current&&audio.current.paused)playSong()
  open(true);requestAnimationFrame(()=>go(1))
  }
- return <><audio ref={audio} preload="auto" playsInline/><main ref={root} tabIndex="0" className={opened?'open':''}>{pages.map((n,index)=><section onClick={n===2?scatter:undefined} data-n={n} key={n} className={active===index?'active':''} inert={active!==index}>
+ return <><audio ref={audio} autoPlay preload="auto" playsInline/><main ref={root} tabIndex="0" className={opened?'open':''}>{pages.map((n,index)=><section onClick={n===2?scatter:undefined} data-n={n} key={n} className={active===index?'active':''} inert={active!==index}>
  {n===1&&<div className="topLights" aria-hidden="true"><Crystals id="mobileCrop"/><WideDecor/></div>}<Art n={n}/>{n===2&&<div className="petalSpray" aria-hidden="true"/>}{n===1&&<div className="spotlights" aria-hidden="true"><div/><div/></div>}
  {n===0?<Cover single={pages.length===2} start={start} opened={opened}/>:<Details i={n-1}/>}
  {n>0&&<button className="step" onClick={()=>go(index===pages.length-1?0:index+1)} aria-label={n===3?'Return to cover':'Next event'}>{n===3?'↑':'↓'}</button>}
