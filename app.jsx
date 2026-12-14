@@ -93,7 +93,13 @@ function Art({n}){
 }
 function Details({i}){
  const [date,title,time,hall,address]=events[i+1]
- return <div className="copy"><small>{date}</small><h2 dangerouslySetInnerHTML={{__html:title}}/>{i===2?<div className="time"><Rituals/></div>:<div className="time" dangerouslySetInnerHTML={{__html:time}}/>}<div className="venue"><span className="venueLabel">Venue:</span><strong>{hall}</strong><address>{address}</address>{i===2&&<p>Valet parking available</p>}</div><a className="mapLink" target="_blank" rel="noopener" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((hall.split(' (')[0])+', '+address)}><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path fillRule="evenodd" d="M12 1a8 8 0 0 0-8 8c0 5.5 8 14 8 14s8-8.5 8-14a8 8 0 0 0-8-8Zm0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>View Location</a></div>
+ return <div className="copy">
+  <small>{date}</small>
+  <h2 dangerouslySetInnerHTML={{__html:title}}/>
+  {i===2?<div className="time"><Rituals/></div>:<div className="time" dangerouslySetInnerHTML={{__html:time}}/>}
+  <div className="venue"><span className="venueLabel">Venue:</span><strong>{hall}</strong><address>{address}</address><p>Valet parking available</p></div>
+  <a className="mapLink" target="_blank" rel="noopener" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((hall.split(' (')[0])+', '+address)}><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path fillRule="evenodd" d="M12 1a8 8 0 0 0-8 8c0 5.5 8 14 8 14s8-8.5 8-14a8 8 0 0 0-8-8Zm0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>View Location</a>
+ </div>
 }
 import Cover from './Cover.jsx'
 function App(){

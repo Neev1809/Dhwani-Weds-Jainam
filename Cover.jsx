@@ -31,9 +31,10 @@ export default function Cover({ start, opened, single }) {
     const [ready, setReady] = React.useState(false)
     if (ready) return <div className="opening">
         <div className="eventWelcome">
+            <div className="introMantra">Shri Ganeshay Namah</div>
             <Initials />
             <h1>Dhwani <em>and</em> Jainam</h1>
-            <div className="when">2 February 2027 &middot; Mumbai</div>
+            <div className="when">2nd February 2027 &middot; Mumbai</div>
             <button onClick={start}>{opened ? 'Explore again' : single ? 'View wedding' : 'Explore events'} &darr;</button>
             <button className="replay" onClick={() => setReady(false)}>Replay invitation</button>
         </div>
@@ -48,12 +49,13 @@ export default function Cover({ start, opened, single }) {
 
             <div className="family brideFamily">
                 <strong>Dhwani</strong>
+                <p>G/D/o. Smt. Leelaben &amp; Shri Hasmukhlal Sabalaji Jain</p>
                 <p>D/o. Smt. Bhavna &amp; Shri Saresh Hasmukhlalji Jain</p>
             </div>
             <div className="together">With</div>
             <div className="family groomFamily">
                 <strong>Jainam</strong>
-                <p>G/S/o. Late Amrutben &amp; Late Shri Popatlal Vishaji Gala</p>
+                <p>G/S/o. Late Smt. Amrutben &amp; Late Shri Popatlal Vishaji Gala</p>
                 <p>S/o. Smt. Arunaben &amp; Shri Navinbhai Popatlalji Gala</p>
             </div>
         </div>

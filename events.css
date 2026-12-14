@@ -23,6 +23,7 @@ section .copy .time{width:100%;margin:0;color:var(--hour);font:600 clamp(21px,3.
 .copy .venue strong{display:block;font:600 clamp(22px,3.4dvh,31px)/1.08 var(--serif);color:var(--hall-name)}
 .copy .venue address{font:400 var(--body-size)/1.5 var(--body);max-width:465px;margin:7px auto 0;color:var(--address)}
 section .copy a.mapLink{color:var(--pin);margin-top:12px}
+section[data-n] .step{position:absolute;left:auto;right:max(3vw,16px);bottom:max(3dvh,env(safe-area-inset-bottom));margin:0;z-index:3}
 [data-n="1"] .art{flex-shrink:1;min-height:22dvh}
 @media(orientation:portrait){
  section[data-n] .copy{width:87vw;--body-size:14px}
@@ -30,6 +31,7 @@ section .copy a.mapLink{color:var(--pin);margin-top:12px}
  section .copy small{font-size:11px;letter-spacing:.14em}
  .copy .venue address,.copy .time>p{max-width:80vw}
  section .copy a.mapLink{margin-top:8px}
+ section[data-n] .step{right:max(4vw,12px);bottom:max(2dvh,env(safe-area-inset-bottom))}
 }
 @media(max-height:690px){
  section[data-n] .copy{--body-size:13px;--gap:6px}
