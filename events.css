@@ -1,0 +1,49 @@
+/* Shared event typography and spacing, based on Phoolon ki Holi. */
+[data-n="1"]{--label:#f3dcb9;--heading:#fff8d8;--hour:#fff6e4;--address:#e2dfeb;--pin:#efd7ac;--rule:#dbb780;--hall-name:#fff6e4}
+[data-n="2"]{--label:#7b394e;--heading:#25583e;--hour:#a22e58;--address:#384e3a;--pin:#912447;--rule:#bb813a;--hall-name:#284e35}
+[data-n="3"]{--label:#75452b;--heading:#8a2839;--hour:#8d3140;--address:#634232;--pin:#8a2937;--rule:#bb813a;--hall-name:#793032}
+section[data-n] .copy{
+ --body:'DM Sans','Trebuchet MS',sans-serif;
+ --serif:'Cormorant Garamond','Baskerville Old Face',Garamond,Georgia,serif;
+ --body-size:clamp(14px,1.9dvh,17px);
+ --note-size:clamp(13px,1.85dvh,16px);
+ --gap:1.6dvh;
+ display:flex;flex-direction:column;align-items:center;text-align:center;text-wrap:balance;
+ width:min(48vw,630px);max-width:none
+}
+section .copy small{font:600 clamp(11px,1.6dvh,15px)/1.5 var(--body);letter-spacing:.2em;color:var(--label);margin:0}
+section .copy h2{font:400 min(6.8vw,9.6dvh)/1.18 'Great Vibes','Edwardian Script ITC','Vivaldi',cursive;margin:.26em 0 .14em;color:var(--heading)}
+section .copy .time{width:100%;margin:0;color:var(--hour);font:600 clamp(21px,3.2dvh,30px)/1.25 var(--serif)}
+.copy .time>strong{font-weight:inherit}
+.copy .time>p,.copy .time .attire,.copy .venue p{font:500 var(--note-size)/1.4 var(--body);color:var(--label);margin:8px auto 0;max-width:465px}
+.copy .time>p:not(.lunchW){font-weight:400;color:var(--address)}
+.copy .venue{width:100%;max-width:535px;margin:var(--gap) auto 0}
+.copy .venue:before{content:'';display:block;margin:0 auto 1.5dvh;width:95px;height:9px;background:radial-gradient(circle,var(--rule) 3px,transparent 3.5px),linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat}
+.copy .venueLabel{display:block;margin-bottom:4px;color:var(--label);font:600 12px/1.35 var(--body);letter-spacing:.17em;text-transform:uppercase}
+.copy .venue strong{display:block;font:600 clamp(22px,3.4dvh,31px)/1.08 var(--serif);color:var(--hall-name)}
+.copy .venue address{font:400 var(--body-size)/1.5 var(--body);max-width:465px;margin:7px auto 0;color:var(--address)}
+section .copy a.mapLink{color:var(--pin);margin-top:12px}
+[data-n="1"] .art{flex-shrink:1;min-height:22dvh}
+@media(orientation:portrait){
+ section[data-n] .copy{width:87vw;--body-size:14px}
+ section .copy h2{font-size:min(13.4vw,7.8dvh)}
+ section .copy small{font-size:11px;letter-spacing:.14em}
+ .copy .venue address,.copy .time>p{max-width:80vw}
+ section .copy a.mapLink{margin-top:8px}
+}
+@media(max-height:690px){
+ section[data-n] .copy{--body-size:13px;--gap:6px}
+ section .copy h2{font-size:min(12vw,7.5dvh);margin:.15em 0}
+ .copy .venue:before{margin-bottom:6px}
+ .copy .time>p,.copy .time .attire,.copy .venue p{margin-top:4px}
+ section .copy a.mapLink{margin-top:5px}
+}
+@media(orientation:landscape) and (max-aspect-ratio:3/2){
+ section[data-n] .copy{width:min(65vw,630px)}
+}
+@media(orientation:landscape) and (max-height:760px){
+ [data-n="3"] .copy{padding-top:3dvh}
+}
+@media(orientation:portrait){
+ [data-n="1"] .art{margin-top:max(calc(var(--hall)*-.19),-7dvh)}
+}

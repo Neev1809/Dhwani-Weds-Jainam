@@ -1,0 +1,64 @@
+
+.rituals{display:grid;grid-template-columns:repeat(3,1fr);max-width:570px;margin:auto;color:#614432}
+.rituals>div+div{border-left:1px solid #bb8a5188}
+.rituals span,.rituals b{display:block}
+.rituals span{font:500 var(--note-size)/1.4 var(--body);color:var(--label)}
+.rituals b{font:inherit;color:var(--hour);margin-top:3px;font-variant-numeric:tabular-nums}
+@media(max-width:370px){.rituals span{font-size:11px}.rituals b{font-size:5.4vw}}
+
+
+[data-n="3"] .step{position:absolute;left:auto;right:5vw;bottom:3dvh;margin:0;background:#fff8e8;color:#813a35}
+[data-n="3"]{--ink:#76332f;--base:#fff6df;--roof:35.449735%;--water:61.904762%;background:#fcebd4;display:flex;align-items:center;justify-content:flex-start;padding:0;overflow-x:hidden}
+[data-n="3"] .art{position:absolute;inset:0;overflow:hidden;min-height:100%;z-index:-1}
+[data-n="3"] .stage{transform-origin:50% 85%}
+[data-n="3"].active .stage{animation:lakeArrival 2.2s ease-out both}
+.mahalScene{position:absolute;inset:0;overflow:hidden}
+.mahalPanel{position:absolute;left:0;width:100%;overflow:hidden}
+.mahalPanel>svg{display:block;width:100%;height:100%;overflow:hidden}
+.portraitShore{display:none}
+.mahalPanel.roof{height:var(--roof);top:0}
+.mahalPanel.sky{top:calc(var(--roof) - .5px);bottom:calc(var(--water) - .5px)}
+.mahalPanel.shore{height:var(--water);bottom:0}
+.mahalGlow{animation:mahalLight 2.6s ease-in-out infinite alternate}
+.ritualFire{transform-origin:50% 100%;transform-box:fill-box;animation:mahalFire .62s ease-in-out infinite alternate}
+.mahalRipple{animation:mahalRipple 4.7s ease-in-out infinite both}
+@keyframes lakeArrival{from{transform:scale(1.028)}}
+@keyframes mahalLight{from{opacity:.16}to{opacity:.8}}
+@keyframes mahalFire{from{transform:skewX(-6deg) scaleY(.75)}to{transform:skewX(8deg) scaleY(1.08)}}
+@keyframes mahalRipple{0%,100%{opacity:0}48%{opacity:.6}100%{transform:translateX(28px)}}
+[data-n="3"] .copy{width:min(56vw,700px);flex:none;margin:0;height:59.8%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5.5dvh 0 0;text-align:center}
+[data-n="3"] .copy>*{flex:none}
+[data-n="3"] .step{position:absolute;left:auto;right:4%;bottom:3%;margin:0;transform:none;background:#fff5e4da;color:#713533}
+@media(max-aspect-ratio:3/2){
+ [data-n="3"]{--roof:23vw;--water:52vw}
+ [data-n="3"] .copy{height:calc(100% - 33.5vw);padding-top:6vw;width:69vw}
+ [data-n="3"] .mahalPanel.shore{width:149.35vw;left:50%;transform:translateX(-50%)}
+}
+@media(orientation:portrait){
+ [data-n="3"]{--roof:22vw;--water:min(73vw,37dvh)}
+ [data-n="3"] .mahalPanel.shore{width:200vw}
+ .wideShore{display:none}
+ .portraitShore{display:inline}
+ [data-n="3"] .copy{width:86%;height:calc(100% - var(--water)*.78);padding:14vw 0 0}
+
+
+ [data-n="3"] .step{width:32px;height:32px;bottom:2%}
+}
+@media(orientation:landscape) and (max-height:690px){
+ [data-n="3"] .copy{padding-top:5dvh}
+}
+@media(max-height:560px){
+ [data-n="3"] .art{min-height:650px}
+ [data-n="3"] .copy{height:380px;padding:32px 0 0}
+}
+@media(orientation:portrait) and (max-height:690px){
+ [data-n="3"] .copy{padding-top:12vw}
+}
+@media(max-aspect-ratio:3/2){
+ [data-n="3"] .mahalPanel.sky{bottom:calc(var(--water) - 3.6vw);mask-image:linear-gradient(black 70%,transparent 100%)}
+ [data-n="3"] .mahalPanel.shore{mask-image:linear-gradient(transparent,black 7%)}
+ [data-n="3"]{background:#ffefcf}
+}
+@media(orientation:portrait){
+ [data-n="3"] .mahalPanel.sky{bottom:calc(var(--water) - 4vw);mask-image:linear-gradient(black 90%,transparent)}
+}
