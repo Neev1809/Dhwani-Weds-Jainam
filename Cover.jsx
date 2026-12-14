@@ -34,8 +34,10 @@ export default function Cover({ start, opened, single }) {
             <div className="introMantra" lang="hi">&#2405; &#2358;&#2381;&#2352;&#2368; &#2327;&#2339;&#2375;&#2358;&#2366;&#2351; &#2344;&#2350;&#2307; &#2405;</div>
             <Initials />
             <h1>Dhwani <em>and</em> Jainam</h1>
+            <div className="hostFamily">The Jain Family invites you to celebrate</div>
             <div className="when">2nd February 2027 &middot; Mumbai</div>
             <button onClick={start}>{opened ? 'Explore again' : single ? 'View wedding' : 'Explore events'} &darr;</button>
+            <div className="blessingNote">Shower us with your blessings only</div>
             <button className="replay" onClick={() => setReady(false)}>Replay invitation</button>
         </div>
     </div>

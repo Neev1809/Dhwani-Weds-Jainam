@@ -8,6 +8,8 @@
 
 .when{margin-top:1.7dvh;color:#84481d;font:500 clamp(15px,2.2dvh,21px)/1.4 Georgia,serif}
 .introMantra{margin:0 0 1.2dvh;color:#872d29;font:500 clamp(19px,3.2dvh,32px)/1.5 'Nirmala UI','Kohinoor Devanagari',serif;letter-spacing:normal;text-transform:none}
+.hostFamily{margin-top:1.2dvh;color:#7b3c28;font:500 clamp(14px,2dvh,19px)/1.35 Georgia,serif}
+.blessingNote{margin-top:.9dvh;color:#7b3c28;font:italic clamp(14px,1.9dvh,18px)/1.35 Georgia,serif}
 .opening button{margin-top:2.7dvh}
 .signature{pointer-events:none}
 .active .signature{animation:sealExit .6s 2.7s ease-in-out both}
