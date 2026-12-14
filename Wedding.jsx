@@ -74,5 +74,5 @@ export default function Wedding(){
 }
 
 export function Rituals(){
- return <><div className="rituals">{[['Wadi Prayan','6:00 AM'],['Baraat Swagat','10:00 AM'],['Pheras','12:52 PM']].map(([name,time])=><div key={name}><span>{name}</span><b>{time}</b></div>)}</div><p className="lunchW">Followed by lunch</p></>
+ return <><div className="rituals">{[['Wadi Prayan','6:00 AM'],['Baraat Swagat','10:00 AM'],['Pheras','12:52 PM']].map(([name,time])=><div key={name}><span>{name}</span><b>{time}</b></div>)}</div><p className="lunchW">Followed by lunch</p><div className="attire">Dress code: <b>Indian royal and ethnic</b></div></>
 }

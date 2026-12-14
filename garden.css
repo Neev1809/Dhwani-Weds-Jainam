@@ -5,7 +5,7 @@
 [data-n="2"] h2 .phoolon{color:#df4868}
 [data-n="2"] h2 .ki{color:#e39a2d}
 [data-n="2"] h2 .holi{color:#4d8f68}
-[data-n="2"] h2 .mehndi{display:block;color:#bc365e;font-size:.74em}
+[data-n="2"] h2 .mehndi{display:block;color:#b1268d;font-size:.74em}
 [data-n="2"] .stage>*{position:absolute;pointer-events:none}
 .mist{top:21%;left:-10%;width:66%;height:14%;background:radial-gradient(ellipse at 29% 62%,#fffdf6 0 21%,transparent 52%),radial-gradient(ellipse at 49% 54%,#ffffffbe 0 16%,transparent 42%);filter:blur(12px);animation:floatCloud 23s ease-in-out infinite alternate}
 .mist.second{left:48%;top:44%;animation-delay:-15s}
