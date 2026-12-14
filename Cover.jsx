@@ -31,7 +31,7 @@ export default function Cover({ start, opened, single }) {
     const [ready, setReady] = React.useState(false)
     if (ready) return <div className="opening">
         <div className="eventWelcome">
-            <div className="introMantra">Shri Ganeshay Namah</div>
+            <div className="introMantra" lang="hi">&#2405; &#2358;&#2381;&#2352;&#2368; &#2327;&#2339;&#2375;&#2358;&#2366;&#2351; &#2344;&#2350;&#2307; &#2405;</div>
             <Initials />
             <h1>Dhwani <em>and</em> Jainam</h1>
             <div className="when">2nd February 2027 &middot; Mumbai</div>
