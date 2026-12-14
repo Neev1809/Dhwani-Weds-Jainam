@@ -1,0 +1,4 @@
+module.exports=[null,
+['Saturday, 30 January 2027','Sangeet Sandhya','<strong>7:00 PM onwards</strong><p>A little sparkle, a lot of dancing and a night to remember.<br>(Chovihar facility available)</p><div class="attire">Dress code: <b>Indo-western or suit up</b></div>','Smt. Champaben Champshi Devshi Nandu (Champabai Hall)','Adarsh Nagar, Jogeshwari Oshiwara Link Road, opposite Lotus Petrol Pump, Jogeshwari West, Mumbai 400102'],
+['Sunday, 31 January 2027','Phoolon ki Holi<span>&amp; Mehndi</span>','<strong>11:00 AM onwards</strong><div class="attire">Dress code: <b>Pastel hues and floral vibes</b></div>','Aditya Banquets','8th Floor, R.M. Bhattad Road, near Kalpana Chawla Chowk, Ram Nagar, Mareve Nagar, Borivali West, Mumbai 400092'],
+['Tuesday, 2 February 2027','The Wedding',null,'Jalaram Hall','N.S. Road No. 6, Hatkesh Society, JVPD Scheme, Vile Parle West, Mumbai 400049']];

@@ -1,7 +1,5 @@
-const events=[
-['Saturday, 30 January 2027','Sangeet Sandhya','<strong>7:00 PM onwards</strong><p>A little sparkle, a lot of dancing and a night to remember.<br>(Chovihar facility available)</p><div class="attire">Dress code: <b>Indo-western or suit up</b></div>','Smt. Champaben Champshi Devshi Nandu (Champabai Hall)','Adarsh Nagar, Jogeshwari Oshiwara Link Road, opposite Lotus Petrol Pump, Jogeshwari West, Mumbai 400102'],
-['Sunday, 31 January 2027','Phoolon ki Holi<span>&amp; Mehndi</span>','<strong>11:00 AM onwards</strong><div class="attire">Dress code: <b>Pastel hues and floral vibes</b></div>','Aditya Banquets','8th Floor, R.M. Bhattad Road, near Kalpana Chawla Chowk, Ram Nagar, Mareve Nagar, Borivali West, Mumbai 400092'],
-['Tuesday, 2 February 2027','The Wedding',null,'Jalaram Hall','N.S. Road No. 6, Hatkesh Society, JVPD Scheme, Vile Parle West, Mumbai 400049']];
+const pages=[0,...Object.keys(INVITED).map(Number)]
+const events=INVITED
 import React,{useState,useRef,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 const many=(n,f)=>Array.from({length:n},(_,i)=>f(i))
@@ -94,8 +92,8 @@ function Art({n}){
  </div>{n!==0&&n!==3&&many(24,i=><b className="petal" key={i} style={{left:(i*37%100)+'%',animationDelay:-i*2.63+'s',animationDuration:(9+i%7)+'s'}}/>)}</div>
 }
 function Details({i}){
- const [date,title,time,hall,address]=events[i]
- return <div className="copy"><small>{date}</small><h2 dangerouslySetInnerHTML={{__html:title}}/>{i===2?<div className="time"><Rituals/></div>:<div className="time" dangerouslySetInnerHTML={{__html:time}}/>}<div className="venue"><span className="venueLabel">Venue:</span><strong>{hall}</strong><address>{address}</address>{i===2&&<p>Valet parking available</p>}</div><a className="mapLink" target="_blank" rel="noopener" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((i?hall:'Champabai Hall')+', '+address)}><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path fillRule="evenodd" d="M12 1a8 8 0 0 0-8 8c0 5.5 8 14 8 14s8-8.5 8-14a8 8 0 0 0-8-8Zm0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>View Location</a></div>
+ const [date,title,time,hall,address]=events[i+1]
+ return <div className="copy"><small>{date}</small><h2 dangerouslySetInnerHTML={{__html:title}}/>{i===2?<div className="time"><Rituals/></div>:<div className="time" dangerouslySetInnerHTML={{__html:time}}/>}<div className="venue"><span className="venueLabel">Venue:</span><strong>{hall}</strong><address>{address}</address>{i===2&&<p>Valet parking available</p>}</div><a className="mapLink" target="_blank" rel="noopener" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((hall.split(' (')[0])+', '+address)}><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path fillRule="evenodd" d="M12 1a8 8 0 0 0-8 8c0 5.5 8 14 8 14s8-8.5 8-14a8 8 0 0 0-8-8Zm0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>View Location</a></div>
 }
 import Cover from './Cover.jsx'
 function App(){
@@ -103,7 +101,7 @@ function App(){
  const root=useRef(),audio=useRef()
  const moving=useRef(0)
  const go=i=>{
- if(i<0||i>3||i===active)return
+ if(i<0||i>=pages.length||i===active)return
  moving.current=Date.now()+950
  root.current.children[i].scrollTop=0
  set(i)
@@ -160,7 +158,7 @@ function App(){
  track.onpause=()=>play(false)
  track.onended=()=>{track.currentTime=26;playSong()}
  track.onerror=()=>setNeedsTap(true)
- track.src=url||'Mangal-Rang.mp3'
+ track.src=url||'/Mangal-Rang.mp3'
  function unlock(e){
  if(e.target?.closest?.('button,a')||manualPause.current||!track.paused)return
  playSong()
@@ -187,10 +185,10 @@ function App(){
  if(!manualPause.current&&audio.current.paused)playSong()
  open(true);requestAnimationFrame(()=>go(1))
  }
- return <><audio ref={audio} preload="auto" playsInline/><main ref={root} tabIndex="0" className={opened?'open':''}>{many(4,n=><section onClick={n===2?scatter:undefined} data-n={n} key={n} className={active===n?'active':''} inert={active!==n}>
+ return <><audio ref={audio} preload="auto" playsInline/><main ref={root} tabIndex="0" className={opened?'open':''}>{pages.map((n,index)=><section onClick={n===2?scatter:undefined} data-n={n} key={n} className={active===index?'active':''} inert={active!==index}>
  {n===1&&<div className="topLights" aria-hidden="true"><Crystals id="mobileCrop"/><WideDecor/></div>}<Art n={n}/>{n===2&&<div className="petalSpray" aria-hidden="true"/>}{n===1&&<div className="spotlights" aria-hidden="true"><div/><div/></div>}
- {n===0?<Cover start={start} opened={opened}/>:<Details i={n-1}/>}
- {n>0&&<button className="step" onClick={()=>go(n===3?0:n+1)} aria-label={n===3?'Return to cover':'Next event'}>{n===3?'↑':'↓'}</button>}
+ {n===0?<Cover single={pages.length===2} start={start} opened={opened}/>:<Details i={n-1}/>}
+ {n>0&&<button className="step" onClick={()=>go(index===pages.length-1?0:index+1)} aria-label={n===3?'Return to cover':'Next event'}>{n===3?'↑':'↓'}</button>}
  </section>)}</main>
  <button className={active===0&&!music&&!video?"music coverSound":"music"} aria-label={video?'Close music player':music?'Pause music':'Play Mangal Rang'} onClick={toggle}>{active===0&&!music&&!video?<span>{needsTap?"▶ Play music":"♫ Play music"}</span>:video?'×':music?'Ⅱ':'♫'}</button>
  {video&&<aside><iframe title="Mangal Rang — T-Series" src="https://www.youtube.com/embed/EF-7XiyKKKc?autoplay=1&start=26&loop=1&playlist=EF-7XiyKKKc&playsinline=1" allow="autoplay; encrypted-media; fullscreen"/><a href="https://www.youtube.com/watch?v=EF-7XiyKKKc" target="_blank" rel="noopener">Mangal Rang · YouTube ↗</a></aside>}</>

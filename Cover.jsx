@@ -27,14 +27,14 @@ function Ganpati() {
     </svg>
 }
 
-export default function Cover({ start, opened }) {
+export default function Cover({ start, opened, single }) {
     const [ready, setReady] = React.useState(false)
     if (ready) return <div className="opening">
         <div className="eventWelcome">
             <Initials />
             <h1>Dhwani <em>and</em> Jainam</h1>
             <div className="when">2 February 2027 &middot; Mumbai</div>
-            <button onClick={start}>{opened ? 'Explore again' : 'Explore events'} &darr;</button>
+            <button onClick={start}>{opened ? 'Explore again' : single ? 'View wedding' : 'Explore events'} &darr;</button>
             <button className="replay" onClick={() => setReady(false)}>Replay invitation</button>
         </div>
     </div>
