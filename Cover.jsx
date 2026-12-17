@@ -37,7 +37,7 @@ export default function Cover({ start, opened, single }) {
             <div className="when">2nd February 2027 &middot; Mumbai</div>
             <button onClick={start}>{opened ? 'Explore again' : single ? 'View wedding' : 'Explore events'} &darr;</button>
             <div className="blessingNote">your blessings, our only gift</div>
-            <div className="hostFamily">with love, The Jain Family</div>
+            <div className="hostFamily">with love,<br />The Jain Family</div>
         </div>
     </div>
     return <div className="opening">
